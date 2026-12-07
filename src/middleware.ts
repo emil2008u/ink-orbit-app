@@ -1,12 +1,10 @@
-import createMiddleware from "next-intl/middleware"
-import { locales, defaultLocale } from "./i18n"
+﻿import { NextResponse } from "next/server"
+import type { NextRequest } from "next/server"
 
-export default createMiddleware({
-  locales,
-  defaultLocale,
-  localePrefix: "as-needed",
-})
+export function middleware(request: NextRequest) {
+  return NextResponse.next()
+}
 
 export const config = {
-  matcher: ["/", "/(uk|en)/:path*"],
+  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
 }
