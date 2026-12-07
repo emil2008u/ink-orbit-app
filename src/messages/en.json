@@ -1,0 +1,357 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "features": "Features",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "getStarted": "Get Started",
+    "tryFree": "Try Free"
+  },
+  "footer": {
+    "product": "Product",
+    "company": "Company",
+    "resources": "Resources",
+    "legal": "Legal",
+    "features": "Features",
+    "pricing": "Pricing",
+    "integrations": "Integrations",
+    "apiDocs": "API Docs",
+    "changelog": "Changelog",
+    "about": "About",
+    "blog": "Blog",
+    "careers": "Careers",
+    "press": "Press",
+    "contact": "Contact",
+    "documentation": "Documentation",
+    "community": "Community",
+    "templates": "Templates",
+    "webinars": "Webinars",
+    "support": "Support",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "security": "Security",
+    "cookies": "Cookies",
+    "description": "Generative AI-powered workflow automation for modern teams. Build faster, scale further.",
+    "copyright": "© {year} Ink Orbit. All rights reserved."
+  },
+  "hero": {
+    "home": {
+      "badge": "New: AI Workflow Generator v2.0",
+      "title": "Automate workflows with <span class=\"text-primary\">generative AI</span>",
+      "description": "Describe what you need in plain English. Ink Orbit builds, tests, and deploys complete workflows in seconds — not sprints.",
+      "ctaPrimary": "Start Free",
+      "ctaSecondary": "Watch Demo",
+      "trustedBy": "Trusted by innovative teams worldwide"
+    },
+    "about": {
+      "title": "Building the future of <span class=\"text-primary\">work automation</span>",
+      "description": "Founded in 2023 by AI researchers and product builders who believed that every team deserves access to intelligent automation — not just enterprises with massive budgets."
+    },
+    "features": {
+      "badge": "New: AI Workflow Generator v2.0",
+      "title": "Everything you need to <span class=\"text-primary\">automate at scale</span>",
+      "description": "From simple automations to complex multi-system orchestrations. Ink Orbit gives you the building blocks to eliminate manual work forever."
+    },
+    "pricing": {
+      "title": "Simple, transparent <span class=\"text-primary\">pricing</span>",
+      "description": "Start free. Scale as you grow. No hidden fees, no surprise bills.",
+      "billingToggle": "Yearly billing saves 20% — equivalent to 2 months free"
+    },
+    "contact": {
+      "title": "Let&apos;s start a <span class=\"text-primary\">conversation</span>",
+      "description": "Have questions? Need a custom solution? Want to say hi? We read every message and typically respond within 24 hours."
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "save": "Save",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "sending": "Sending...",
+    "sent": "Message sent!",
+    "thanks": "Thanks for reaching out. We&apos;ll get back to you within 24 hours.",
+    "required": "*",
+    "optional": "(optional)",
+    "viewAll": "View all",
+    "learnMore": "Learn more",
+    "getInTouch": "Get in Touch",
+    "viewOpenRoles": "View Open Roles",
+    "contactSales": "Contact Sales",
+    "startFree": "Start Free",
+    "startFreeTrial": "Start Free Trial",
+    "mostPopular": "Most Popular",
+    "custom": "Custom",
+    "perMonth": "/month",
+    "savePerYear": "Save ${amount} per year",
+    "contactEnterpriseSales": "Contact Enterprise Sales"
+  },
+  "about": {
+    "stats": {
+      "teamsOnboarded": "Teams onboarded",
+      "workflowsAutomated": "Workflows automated",
+      "uptimeSLA": "Uptime SLA",
+      "countriesServed": "Countries served"
+    },
+    "mission": {
+      "title": "Our Mission",
+      "p1": "We started Ink Orbit after watching countless teams drown in repetitive work — data entry, manual routing, copy-paste reporting — while the AI revolution happened elsewhere.",
+      "p2": "The technology existed. The gap was accessibility. So we built a platform that puts generative AI workflows into the hands of operations teams, marketers, support leads — anyone who knows the problem best.",
+      "p3": "No PhD required. No six-month implementation. Just connect your tools, describe the workflow, and watch it run."
+    },
+    "values": {
+      "title": "How We Work",
+      "shipFast": {
+        "title": "Ship fast, learn faster",
+        "desc": "We iterate in days, not months. Every release teaches us something new."
+      },
+      "userObsession": {
+        "title": "User obsession",
+        "desc": "Every decision starts with: does this make our users' lives better?"
+      },
+      "radicalTransparency": {
+        "title": "Radical transparency",
+        "desc": "Open salaries, open roadmaps, open source when possible."
+      },
+      "diversityOfThought": {
+        "title": "Diversity of thought",
+        "desc": "Best ideas win, regardless of title. We hire for cognitive diversity."
+      }
+    },
+    "team": {
+      "title": "The Team",
+      "members": [
+        { "name": "Sarah Chen", "role": "CEO & Co-founder", "bio": "Ex-Google Brain, Stanford AI PhD" },
+        { "name": "Marcus Webb", "role": "CTO & Co-founder", "bio": "Ex-OpenAI, distributed systems expert" },
+        { "name": "Priya Patel", "role": "VP Product", "bio": "Ex-Stripe, Notion, product leader" },
+        { "name": "James Okonkwo", "role": "VP Engineering", "bio": "Ex-Airbnb, scaling expert" }
+      ]
+    },
+    "cta": {
+      "title": "Want to join us?",
+      "description": "We&apos;re always looking for exceptional people who care about making AI accessible. Check our open roles."
+    }
+  },
+  "features": {
+    "list": [
+      {
+        "icon": "Brain",
+        "title": "Generative Workflows",
+        "description": "Describe what you need in plain English. Our AI generates complete workflows with logic, conditions, and error handling.",
+        "details": ["Natural language to workflow", "Auto-generates branching logic", "Self-healing error recovery", "Version control built-in"]
+      },
+      {
+        "icon": "Zap",
+        "title": "Real-time Execution",
+        "description": "Watch your workflows run live with step-by-step visibility. Debug, pause, and replay any execution instantly.",
+        "details": ["Live execution dashboard", "Step-level debugging", "Instant replay & replay", "Performance analytics"]
+      },
+      {
+        "icon": "Database",
+        "title": "Universal Connectors",
+        "description": "Connect to 200+ tools out of the box. Databases, APIs, SaaS apps, custom endpoints — if it has an API, we connect.",
+        "details": ["200+ pre-built connectors", "Custom HTTP/SOAP/GraphQL", "OAuth & API key management", "Real-time sync"]
+      },
+      {
+        "icon": "Shield",
+        "title": "Enterprise Security",
+        "description": "SOC 2 Type II, GDPR, HIPAA compliant. Your data never trains our models. Full audit logs and role-based access.",
+        "details": ["SOC 2 Type II certified", "GDPR & HIPAA ready", "Data residency options", "SSO & RBAC"]
+      },
+      {
+        "icon": "GitBranch",
+        "title": "Visual Builder",
+        "description": "Drag-and-drop interface for complex logic. Loops, conditionals, parallel branches — all without writing code.",
+        "details": ["Drag-drop workflow canvas", "Nested loops & conditionals", "Parallel execution paths", "Reusable components"]
+      },
+      {
+        "icon": "Globe",
+        "title": "Global Edge Runtime",
+        "description": "Workflows execute at the edge in 35+ regions. Sub-100ms latency worldwide. Automatic failover and scaling.",
+        "details": ["35+ edge locations", "<100ms cold start", "Auto-scaling to zero", "Multi-region failover"]
+      },
+      {
+        "icon": "Users",
+        "title": "Team Collaboration",
+        "description": "Built for teams. Comments, approvals, shared workspaces, and change history. Everyone stays in sync.",
+        "details": ["Inline comments & reviews", "Approval workflows", "Shared workspaces", "Full audit trail"]
+      },
+      {
+        "icon": "Code",
+        "title": "Developer First",
+        "description": "TypeScript SDK, CLI, GitOps deployment, and full API. Extend with custom code when you need to.",
+        "details": ["TypeScript SDK & CLI", "GitOps deployment", "REST & GraphQL APIs", "Custom function runtime"]
+      }
+    ],
+    "integrations": {
+      "title": "Connects with your stack",
+      "description": "200+ integrations and counting. Don&apos;t see yours? Build a custom connector in minutes.",
+      "viewAll": "View all 200+ integrations",
+      "list": [
+        { "name": "Slack", "category": "Communication" },
+        { "name": "Notion", "category": "Knowledge" },
+        { "name": "Salesforce", "category": "CRM" },
+        { "name": "PostgreSQL", "category": "Database" },
+        { "name": "Stripe", "category": "Payments" },
+        { "name": "GitHub", "category": "Development" },
+        { "name": "Jira", "category": "Project Mgmt" },
+        { "name": "Snowflake", "category": "Warehouse" },
+        { "name": "HubSpot", "category": "Marketing" },
+        { "name": "Linear", "category": "Issues" },
+        { "name": "Google Sheets", "category": "Spreadsheets" },
+        { "name": "AWS Lambda", "category": "Compute" }
+      ]
+    },
+    "developers": {
+      "title": "Built for developers, too",
+      "description": "When you need code, we get out of your way. Full TypeScript SDK, local development, GitOps deployment, and escape hatches everywhere.",
+      "readDocs": "Read the Docs",
+      "viewGitHub": "View on GitHub"
+    }
+  },
+  "pricing": {
+    "plans": [
+      {
+        "name": "Starter",
+        "description": "For individuals & small projects",
+        "price": { "monthly": 0, "yearly": 0 },
+        "features": [
+          { "name": "Up to 5 workflows", "included": true },
+          { "name": "1,000 executions/month", "included": true },
+          { "name": "50+ integrations", "included": true },
+          { "name": "Visual workflow builder", "included": true },
+          { "name": "Basic analytics", "included": true },
+          { "name": "Community support", "included": true },
+          { "name": "Team workspaces", "included": false },
+          { "name": "Custom connectors", "included": false },
+          { "name": "SSO & RBAC", "included": false },
+          { "name": "Priority support", "included": false },
+          { "name": "SLA guarantee", "included": false },
+          { "name": "Dedicated success manager", "included": false }
+        ],
+        "cta": "Start Free",
+        "variant": "outline",
+        "popular": false
+      },
+      {
+        "name": "Pro",
+        "description": "For growing teams",
+        "price": { "monthly": 49, "yearly": 39 },
+        "features": [
+          { "name": "Unlimited workflows", "included": true },
+          { "name": "100,000 executions/month", "included": true },
+          { "name": "200+ integrations", "included": true },
+          { "name": "Visual workflow builder", "included": true },
+          { "name": "Advanced analytics", "included": true },
+          { "name": "Email & chat support", "included": true },
+          { "name": "Team workspaces (up to 10)", "included": true },
+          { "name": "Custom connectors", "included": true },
+          { "name": "SSO & RBAC", "included": false },
+          { "name": "Priority support", "included": true },
+          { "name": "SLA guarantee", "included": false },
+          { "name": "Dedicated success manager", "included": false }
+        ],
+        "cta": "Start Free Trial",
+        "variant": "default",
+        "popular": true
+      },
+      {
+        "name": "Enterprise",
+        "description": "For large organizations",
+        "price": { "monthly": null, "yearly": null },
+        "features": [
+          { "name": "Unlimited workflows", "included": true },
+          { "name": "Unlimited executions", "included": true },
+          { "name": "All integrations + custom", "included": true },
+          { "name": "Visual workflow builder", "included": true },
+          { "name": "Custom analytics & reporting", "included": true },
+          { "name": "24/7 phone & Slack support", "included": true },
+          { "name": "Unlimited team workspaces", "included": true },
+          { "name": "Custom connectors", "included": true },
+          { "name": "SSO & RBAC", "included": true },
+          { "name": "Priority support", "included": true },
+          { "name": "99.99% SLA guarantee", "included": true },
+          { "name": "Dedicated success manager", "included": true }
+        ],
+        "cta": "Contact Sales",
+        "variant": "outline",
+        "popular": false
+      }
+    ],
+    "faqs": [
+      { "q": "What counts as an execution?", "a": "Each time a workflow runs from start to finish counts as one execution. Retries and individual steps don't add to the count." },
+      { "q": "Can I change plans later?", "a": "Yes, upgrade or downgrade anytime. Upgrades take effect immediately, downgrades at the end of your billing cycle." },
+      { "q": "Is there a free trial for Pro?", "a": "Yes, 14-day full-featured trial. No credit card required. Cancel anytime during the trial." },
+      { "q": "What payment methods do you accept?", "a": "Credit cards (Visa, Mastercard, Amex), wire transfer for annual Enterprise plans, and purchase orders for qualified customers." },
+      { "q": "Do you offer discounts for nonprofits/education?", "a": "Yes! 50% off Pro for registered nonprofits and educational institutions. Contact sales with documentation." },
+      { "q": "What happens if I exceed my execution limit?", "a": "Workflows continue running. We'll notify you at 80%, 90%, and 100%. Overage is $0.001/execution on Pro." }
+    ],
+    "enterprise": {
+      "title": "Need something custom?",
+      "description": "Volume discounts, custom contracts, on-premise deployment, dedicated infrastructure — we&apos;ve got you covered."
+    }
+  },
+  "contact": {
+    "info": {
+      "title": "Get in touch",
+      "items": [
+        { "title": "Email", "value": "hello@inkorbit.dev", "href": "mailto:hello@inkorbit.dev" },
+        { "title": "Office", "value": "San Francisco, CA", "href": "#" },
+        { "title": "Hours", "value": "Mon–Fri, 9am–6pm PST", "href": "#" }
+      ]
+    },
+    "quickLinks": {
+      "title": "Quick links",
+      "items": [
+        { "label": "Schedule a demo", "href": "/demo" },
+        { "label": "View documentation", "href": "/docs" },
+        { "label": "Check system status", "href": "/status" },
+        { "label": "Join our Discord", "href": "/discord" },
+        { "label": "Follow on Twitter", "href": "/twitter" }
+      ]
+    },
+    "form": {
+      "title": "Send us a message",
+      "description": "We&apos;ll get back to you as soon as possible.",
+      "fields": {
+        "name": { "label": "Name", "placeholder": "Jane Doe" },
+        "email": { "label": "Email", "placeholder": "jane@company.com" },
+        "company": { "label": "Company", "placeholder": "Acme Inc." },
+        "type": {
+          "label": "Inquiry type",
+          "options": {
+            "general": "General inquiry",
+            "sales": "Sales / Enterprise",
+            "support": "Technical support",
+            "partnership": "Partnership",
+            "careers": "Careers",
+            "press": "Press / Media",
+            "other": "Other"
+          }
+        },
+        "message": { "label": "Message", "placeholder": "Tell us what you're working on, what you need help with, or just say hi..." }
+      },
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "success": {
+        "title": "Message sent!",
+        "description": "Thanks for reaching out. We&apos;ll get back to you within 24 hours."
+      },
+      "privacyNote": "By submitting, you agree to our <a href=\"/privacy\" className=\"underline hover:text-foreground\">Privacy Policy</a> and <a href=\"/terms\" className=\"underline hover:text-foreground\">Terms of Service</a>."
+    },
+    "stats": [
+      { "title": "Response Time", "description": "We typically respond within 24 hours on business days." },
+      { "title": "Visit Us", "description": "SoMa, San Francisco. Ping us to schedule a visit." },
+      { "title": "Prefer Email?", "description": "hello@inkorbit.dev — we read every single one." }
+    ]
+  },
+  "language": {
+    "switcher": {
+      "label": "Language",
+      "en": "English",
+      "uk": "Українська"
+    }
+  }
+}
