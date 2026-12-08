@@ -1,20 +1,21 @@
 ﻿"use client"
 import { Suspense } from "react"
-
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { LanguageSwitcher } from "@/components/ui/language-switcher"
+import { useLanguage } from "@/components/language-provider"
 
 export function Navbar() {
   const pathname = usePathname()
+  const { t } = useLanguage()
 
   const navItems = [
-    { href: "/", label: "Home" },
-    { href: "/about", label: "About" },
-    { href: "/features", label: "Features" },
-    { href: "/pricing", label: "Pricing" },
-    { href: "/contact", label: "Contact" },
+    { href: "/", label: t.nav.home },
+    { href: "/about", label: t.nav.about },
+    { href: "/features", label: t.nav.features },
+    { href: "/pricing", label: t.nav.pricing },
+    { href: "/contact", label: t.nav.contact },
   ]
 
   return (
@@ -55,13 +56,13 @@ export function Navbar() {
                 href="/contact"
                 className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
-                Get Started
+                {t.nav.getStarted}
               </Link>
               <Link
                 href="/pricing"
                 className="px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
               >
-                Try Free
+                {t.nav.tryFree}
               </Link>
             </div>
 

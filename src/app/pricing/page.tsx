@@ -2,102 +2,27 @@
 
 import { Check, X, HelpCircle } from "lucide-react"
 import { useState } from "react"
+import { useLanguage } from "@/components/language-provider"
 
 export default function PricingPage() {
+  const { t } = useLanguage()
   const [isYearly, setIsYearly] = useState(false)
 
-  const plans = [
-    {
-      name: "Starter",
-      description: "For individuals & small projects",
-      price: { monthly: 0, yearly: 0 },
-      features: [
-        { name: "Up to 5 workflows", included: true },
-        { name: "1,000 executions/month", included: true },
-        { name: "50+ integrations", included: true },
-        { name: "Visual workflow builder", included: true },
-        { name: "Basic analytics", included: true },
-        { name: "Community support", included: true },
-        { name: "Team workspaces", included: false },
-        { name: "Custom connectors", included: false },
-        { name: "SSO & RBAC", included: false },
-        { name: "Priority support", included: false },
-        { name: "SLA guarantee", included: false },
-        { name: "Dedicated success manager", included: false }
-      ],
-      cta: "Start Free",
-      variant: "outline" as const,
-      popular: false
-    },
-    {
-      name: "Pro",
-      description: "For growing teams",
-      price: { monthly: 49, yearly: 39 },
-      features: [
-        { name: "Unlimited workflows", included: true },
-        { name: "100,000 executions/month", included: true },
-        { name: "200+ integrations", included: true },
-        { name: "Visual workflow builder", included: true },
-        { name: "Advanced analytics", included: true },
-        { name: "Email & chat support", included: true },
-        { name: "Team workspaces (up to 10)", included: true },
-        { name: "Custom connectors", included: true },
-        { name: "SSO & RBAC", included: false },
-        { name: "Priority support", included: true },
-        { name: "SLA guarantee", included: false },
-        { name: "Dedicated success manager", included: false }
-      ],
-      cta: "Start Free Trial",
-      variant: "default" as const,
-      popular: true
-    },
-    {
-      name: "Enterprise",
-      description: "For large organizations",
-      price: { monthly: null, yearly: null },
-      features: [
-        { name: "Unlimited workflows", included: true },
-        { name: "Unlimited executions", included: true },
-        { name: "All integrations + custom", included: true },
-        { name: "Visual workflow builder", included: true },
-        { name: "Custom analytics & reporting", included: true },
-        { name: "24/7 phone & Slack support", included: true },
-        { name: "Unlimited team workspaces", included: true },
-        { name: "Custom connectors", included: true },
-        { name: "SSO & RBAC", included: true },
-        { name: "Priority support", included: true },
-        { name: "99.99% SLA guarantee", included: true },
-        { name: "Dedicated success manager", included: true }
-      ],
-      cta: "Contact Sales",
-      variant: "outline" as const,
-      popular: false
-    }
-  ]
+  const plans = t.pricing.plans
 
-  const faqs = [
-    { q: "What counts as an execution?", a: "Each time a workflow runs from start to finish counts as one execution. Retries and individual steps don't add to the count." },
-    { q: "Can I change plans later?", a: "Yes, upgrade or downgrade anytime. Upgrades take effect immediately, downgrades at the end of your billing cycle." },
-    { q: "Is there a free trial for Pro?", a: "Yes, 14-day full-featured trial. No credit card required. Cancel anytime during the trial." },
-    { q: "What payment methods do you accept?", a: "Credit cards (Visa, Mastercard, Amex), wire transfer for annual Enterprise plans, and purchase orders for qualified customers." },
-    { q: "Do you offer discounts for nonprofits/education?", a: "Yes! 50% off Pro for registered nonprofits and educational institutions. Contact sales with documentation." },
-    { q: "What happens if I exceed my execution limit?", a: "Workflows continue running. We'll notify you at 80%, 90%, and 100%. Overage is $0.001/execution on Pro." }
-  ]
+  const faqs = t.pricing.faqs
 
-  const enterprise = {
-    title: "Need something custom?",
-    description: "Volume discounts, custom contracts, on-premise deployment, dedicated infrastructure — we've got you covered."
-  }
+  const enterprise = t.pricing.enterprise
 
   return (
     <div className="space-y-20 py-12">
       {/* Hero */}
       <section className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-          Simple, transparent <span className="text-primary">pricing</span>
+          {t.hero.pricing.title}
         </h1>
         <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-          Start free. Scale as you grow. No hidden fees, no surprise bills.
+          {t.hero.pricing.description}
         </p>
       </section>
 
@@ -109,7 +34,7 @@ export default function PricingPage() {
               onClick={() => setIsYearly(false)}
               className={`px-4 py-2 text-sm font-medium rounded-md transition-all ${!isYearly ? "bg-background shadow-sm text-foreground" : "text-muted-foreground"}`}
             >
-              Monthly
+              {t.common.perMonth.replace("/month", "").replace("/міс", "")} {"Monthly"}
             </button>
             <div
               className="relative w-12 h-6 bg-muted-foreground/20 rounded-full cursor-pointer"
@@ -121,13 +46,13 @@ export default function PricingPage() {
               onClick={() => setIsYearly(true)}
               className={`px-4 py-2 text-sm font-medium rounded-md transition-all ${isYearly ? "bg-background shadow-sm text-foreground" : "text-muted-foreground"}`}
             >
-              Yearly
+              {"Yearly"}
             </button>
             <HelpCircle className="w-4 h-4 text-muted-foreground" />
           </div>
         </div>
         <p className="mt-4 text-center text-sm text-muted-foreground">
-          Yearly billing saves 20% — equivalent to 2 months free
+          {t.hero.pricing.billingToggle}
         </p>
       </section>
 
@@ -146,7 +71,7 @@ export default function PricingPage() {
               {plan.popular && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                   <span className="px-3 py-1 text-xs font-semibold text-primary-foreground bg-primary rounded-full">
-                    Most Popular
+                    {t.common.mostPopular}
                   </span>
                 </div>
               )}
@@ -163,18 +88,18 @@ export default function PricingPage() {
                       <span className="text-4xl font-bold text-foreground">
                         ${isYearly ? plan.price.yearly : plan.price.monthly}
                       </span>
-                      <span className="text-muted-foreground">/month</span>
+                      <span className="text-muted-foreground">{t.common.perMonth}</span>
                     </div>
                     {isYearly && plan.price.monthly !== 0 && plan.price.yearly !== null && (
                       <p className="mt-1 text-sm text-green-600 dark:text-green-400 font-medium">
-                        Save ${(plan.price.monthly - plan.price.yearly) * 12} per year
+                        {t.common.savePerYear.replace("${amount}", String((plan.price.monthly - plan.price.yearly) * 12))}
                       </p>
                     )}
                   </>
                 ) : (
                   <>
-                    <span className="text-4xl font-bold text-foreground">Custom</span>
-                    <p className="mt-1 text-sm text-muted-foreground">Contact for pricing</p>
+                    <span className="text-4xl font-bold text-foreground">{t.common.custom}</span>
+                    <p className="mt-1 text-sm text-muted-foreground">{t.common.contactEnterpriseSales}</p>
                   </>
                 )}
               </div>
@@ -210,7 +135,7 @@ export default function PricingPage() {
 
       {/* FAQ */}
       <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold tracking-tight text-center mb-12">Frequently asked questions</h2>
+        <h2 className="text-3xl font-bold tracking-tight text-center mb-12">{t.common.viewAll}</h2>
         <dl className="space-y-6">
           {faqs.map((faq) => (
             <div key={faq.q} className="border border-border/40 rounded-xl p-6 bg-card">
@@ -230,7 +155,7 @@ export default function PricingPage() {
           <h2 className="text-2xl font-bold text-foreground">{enterprise.title}</h2>
           <p className="mt-4 text-muted-foreground">{enterprise.description}</p>
           <button className="mt-8 px-6 py-3 bg-primary text-primary-foreground rounded-md font-medium hover:bg-primary/90 transition-colors">
-            Contact Enterprise Sales
+            {t.common.contactEnterpriseSales}
           </button>
         </div>
       </section>

@@ -2,8 +2,10 @@
 
 import { Mail, MapPin, Clock, Loader2 } from "lucide-react"
 import { useState } from "react"
+import { useLanguage } from "@/components/language-provider"
 
 export default function ContactPage() {
+  const { t } = useLanguage()
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -22,54 +24,23 @@ export default function ContactPage() {
     setTimeout(() => setStatus("idle"), 3000)
   }
 
-  const contacts = [
-    { title: "Email", value: "hello@inkorbit.dev", href: "mailto:hello@inkorbit.dev" },
-    { title: "Office", value: "San Francisco, CA", href: "#" },
-    { title: "Hours", value: "Mon–Fri, 9am–6pm PST", href: "#" }
-  ]
+  const contacts = t.contact.info.items
 
-  const quickLinks = [
-    { label: "Schedule a demo", href: "/demo" },
-    { label: "View documentation", href: "/docs" },
-    { label: "Check system status", href: "/status" },
-    { label: "Join our Discord", href: "/discord" },
-    { label: "Follow on Twitter", href: "/twitter" }
-  ]
+  const quickLinks = t.contact.quickLinks.items
 
-  const formFields = {
-    name: { label: "Name", placeholder: "Jane Doe" },
-    email: { label: "Email", placeholder: "jane@company.com" },
-    company: { label: "Company", placeholder: "Acme Inc." },
-    type: {
-      label: "Inquiry type",
-      options: {
-        general: "General inquiry",
-        sales: "Sales / Enterprise",
-        support: "Technical support",
-        partnership: "Partnership",
-        careers: "Careers",
-        press: "Press / Media",
-        other: "Other"
-      }
-    },
-    message: { label: "Message", placeholder: "Tell us what you're working on, what you need help with, or just say hi..." }
-  }
+  const formFields = t.contact.form.fields
 
-  const stats = [
-    { title: "Response Time", description: "We typically respond within 24 hours on business days." },
-    { title: "Visit Us", description: "SoMa, San Francisco. Ping us to schedule a visit." },
-    { title: "Prefer Email?", description: "hello@inkorbit.dev — we read every single one." }
-  ]
+  const stats = t.contact.stats
 
   return (
     <div className="space-y-20 py-12">
       {/* Hero */}
       <section className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-          Let&apos;s start a <span className="text-primary">conversation</span>
+          {t.hero.contact.title}
         </h1>
         <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-          Have questions? Need a custom solution? Want to say hi? We read every message and typically respond within 24 hours.
+          {t.hero.contact.description}
         </p>
       </section>
 
@@ -79,7 +50,7 @@ export default function ContactPage() {
           {/* Contact Info */}
           <div className="lg:col-span-1 space-y-8">
             <div className="rounded-2xl border border-border/40 bg-card p-6">
-              <h2 className="text-xl font-bold text-foreground mb-6">Get in touch</h2>
+              <h2 className="text-xl font-bold text-foreground mb-6">{t.contact.info.title}</h2>
               <div className="space-y-6">
                 {contacts.map((contact) => (
                   <a
@@ -90,9 +61,9 @@ export default function ContactPage() {
                     rel={contact.href.startsWith("mailto") ? "noopener noreferrer" : undefined}
                   >
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      {contact.title === "Email" && <Mail className="w-5 h-5 text-primary" aria-hidden="true" />}
-                      {contact.title === "Office" && <MapPin className="w-5 h-5 text-primary" aria-hidden="true" />}
-                      {contact.title === "Hours" && <Clock className="w-5 h-5 text-primary" aria-hidden="true" />}
+                      {contact.title === t.contact.info.items[0].title && <Mail className="w-5 h-5 text-primary" aria-hidden="true" />}
+                      {contact.title === t.contact.info.items[1].title && <MapPin className="w-5 h-5 text-primary" aria-hidden="true" />}
+                      {contact.title === t.contact.info.items[2].title && <Clock className="w-5 h-5 text-primary" aria-hidden="true" />}
                     </div>
                     <div>
                       <div className="text-sm font-medium text-muted-foreground">{contact.title}</div>
@@ -105,7 +76,7 @@ export default function ContactPage() {
 
             {/* Quick Links */}
             <div className="rounded-2xl border border-border/40 bg-card p-6">
-              <h2 className="text-xl font-bold text-foreground mb-4">Quick links</h2>
+              <h2 className="text-xl font-bold text-foreground mb-4">{t.contact.quickLinks.title}</h2>
               <ul className="space-y-3">
                 {quickLinks.map((link) => (
                   <li key={link.label}>
@@ -125,8 +96,8 @@ export default function ContactPage() {
           {/* Form */}
           <div className="lg:col-span-2">
             <div className="rounded-2xl border border-border/40 bg-card p-6 md:p-8">
-              <h2 className="text-2xl font-bold text-foreground mb-2">Send us a message</h2>
-              <p className="text-muted-foreground mb-8">We&apos;ll get back to you as soon as possible.</p>
+              <h2 className="text-2xl font-bold text-foreground mb-2">{t.contact.form.title}</h2>
+              <p className="text-muted-foreground mb-8">{t.contact.form.description}</p>
 
               {status === "success" ? (
                 <div className="rounded-xl bg-green-500/10 border border-green-500/20 p-6 text-center">
@@ -135,8 +106,8 @@ export default function ContactPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="text-lg font-semibold text-green-700 dark:text-green-300">Message sent!</h3>
-                  <p className="mt-1 text-green-600 dark:text-green-400">Thanks for reaching out. We&apos;ll get back to you within 24 hours.</p>
+                  <h3 className="text-lg font-semibold text-green-700 dark:text-green-300">{t.contact.form.success.title}</h3>
+                  <p className="mt-1 text-green-600 dark:text-green-400">{t.contact.form.success.description}</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6" noValidate>
@@ -227,11 +198,11 @@ export default function ContactPage() {
                     className="w-full sm:w-auto px-8 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 justify-center"
                   >
                     {status === "submitting" && <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />}
-                    {status === "submitting" ? "Sending..." : "Send Message"}
+                    {status === "submitting" ? t.common.sending : t.contact.form.submit}
                   </button>
 
                   <p className="text-xs text-muted-foreground text-center sm:text-left">
-                    By submitting, you agree to our <a href="/privacy" className="underline hover:text-foreground">Privacy Policy</a> and <a href="/terms" className="underline hover:text-foreground">Terms of Service</a>.
+                    {t.contact.form.privacyNote}
                   </p>
                 </form>
               )}

@@ -2,38 +2,36 @@
 
 import Link from "next/link"
 import { ScrollReveal } from "@/components/ui/scroll-reveal"
+import { useLanguage } from "@/components/language-provider"
 
 export default function AboutPage() {
+  const { t } = useLanguage()
+
   const stats = [
-    { value: "12,400+", label: "Teams Onboarded" },
-    { value: "3.2M+", label: "Workflows Automated" },
-    { value: "99.9%", label: "Uptime SLA" },
-    { value: "40+", label: "Countries Served" },
+    { value: "12,400+", label: t.about.stats.teamsOnboarded },
+    { value: "3.2M+", label: t.about.stats.workflowsAutomated },
+    { value: "99.9%", label: t.about.stats.uptimeSLA },
+    { value: "40+", label: t.about.stats.countriesServed },
   ]
 
-  const team = [
-    { name: "Sarah Chen", role: "CEO & Co-founder", bio: "Ex-Google Brain, Stanford AI PhD" },
-    { name: "Marcus Webb", role: "CTO & Co-founder", bio: "Ex-OpenAI, distributed systems expert" },
-    { name: "Priya Patel", role: "VP Product", bio: "Ex-Stripe, Notion, product leader" },
-    { name: "James Okonkwo", role: "VP Engineering", bio: "Ex-Airbnb, scaling expert" },
-  ]
+  const team = t.about.team.members
 
   const values = [
     {
-      title: "Ship Fast",
-      desc: "Move from idea to production quickly with tight feedback loops and practical iteration.",
+      title: t.about.values.shipFast.title,
+      desc: t.about.values.shipFast.desc,
     },
     {
-      title: "User Obsession",
-      desc: "Build tools that remove friction and make everyday automation feel effortless.",
+      title: t.about.values.userObsession.title,
+      desc: t.about.values.userObsession.desc,
     },
     {
-      title: "Radical Transparency",
-      desc: "Share context openly across teams so everyone can make informed decisions.",
+      title: t.about.values.radicalTransparency.title,
+      desc: t.about.values.radicalTransparency.desc,
     },
     {
-      title: "Diversity of Thought",
-      desc: "Combine different backgrounds, disciplines, and perspectives to solve hard problems.",
+      title: t.about.values.diversityOfThought.title,
+      desc: t.about.values.diversityOfThought.desc,
     },
   ]
 
@@ -42,12 +40,12 @@ export default function AboutPage() {
       <section className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <ScrollReveal delay={0.1}>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            About Ink Orbit
+            {t.hero.about.title}
           </h1>
         </ScrollReveal>
         <ScrollReveal delay={0.2}>
           <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-            We are building intelligent workflow automation and autonomous agents for modern teams.
+            {t.hero.about.description}
           </p>
         </ScrollReveal>
       </section>
@@ -67,26 +65,20 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal delay={0.1}>
-          <h2 className="text-3xl font-bold tracking-tight text-center">Our Mission</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-center">{t.about.mission.title}</h2>
         </ScrollReveal>
         <ScrollReveal delay={0.2} direction="up" distance={20}>
           <div className="mt-8 space-y-6 text-lg text-muted-foreground">
-            <p>
-              Modern software teams spend too much time gluing tools together and repeating manual operational tasks.
-            </p>
-            <p>
-              Ink Orbit combines visual workflows, AI agents, and reliable execution so teams can automate complex processes in minutes.
-            </p>
-            <p className="font-medium text-foreground">
-              Automation should empower people to focus on high-impact creative and engineering work.
-            </p>
+            <p>{t.about.mission.p1}</p>
+            <p>{t.about.mission.p2}</p>
+            <p className="font-medium text-foreground">{t.about.mission.p3}</p>
           </div>
         </ScrollReveal>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal delay={0.1}>
-          <h2 className="text-3xl font-bold tracking-tight text-center mb-12">Our Values</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-center mb-12">{t.about.values.title}</h2>
         </ScrollReveal>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((value, index) => (
@@ -102,7 +94,7 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal delay={0.1}>
-          <h2 className="text-3xl font-bold tracking-tight text-center mb-12">Leadership Team</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-center mb-12">{t.about.team.title}</h2>
         </ScrollReveal>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((member, index) => (
@@ -124,22 +116,22 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
         <ScrollReveal direction="up" distance={20}>
-          <h2 className="text-3xl font-bold tracking-tight">Join Our Team</h2>
+          <h2 className="text-3xl font-bold tracking-tight">{t.about.cta.title}</h2>
           <p className="mt-4 text-muted-foreground">
-            Help shape the future of generative AI workflow automation.
+            {t.about.cta.description}
           </p>
           <div className="mt-8 flex justify-center gap-4">
             <Link
               href="/careers"
               className="px-6 py-3 bg-primary text-primary-foreground rounded-md font-medium hover:bg-primary/90 transition-colors"
             >
-              View Open Roles
+              {t.common.viewOpenRoles}
             </Link>
             <Link
               href="/contact"
               className="px-6 py-3 border border-border rounded-md font-medium text-foreground hover:bg-muted transition-colors"
             >
-              Get in Touch
+              {t.common.getInTouch}
             </Link>
           </div>
         </ScrollReveal>
