@@ -2,11 +2,8 @@
 
 import { Mail, MapPin, Clock, Loader2 } from "lucide-react"
 import { useState } from "react"
-import { useTranslations } from "next-intl"
 
 export default function ContactPage() {
-  const t = useTranslations("contact")
-  const tCommon = useTranslations("common")
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -25,39 +22,54 @@ export default function ContactPage() {
     setTimeout(() => setStatus("idle"), 3000)
   }
 
-  const contacts = t.raw("info.items") as unknown as Array<{
-    title: string
-    value: string
-    href: string
-  }>
+  const contacts = [
+    { title: "Email", value: "hello@inkorbit.dev", href: "mailto:hello@inkorbit.dev" },
+    { title: "Office", value: "San Francisco, CA", href: "#" },
+    { title: "Hours", value: "Mon–Fri, 9am–6pm PST", href: "#" }
+  ]
 
-  const quickLinks = t.raw("quickLinks.items") as unknown as Array<{
-    label: string
-    href: string
-  }>
+  const quickLinks = [
+    { label: "Schedule a demo", href: "/demo" },
+    { label: "View documentation", href: "/docs" },
+    { label: "Check system status", href: "/status" },
+    { label: "Join our Discord", href: "/discord" },
+    { label: "Follow on Twitter", href: "/twitter" }
+  ]
 
-  const formFields = t.raw("form.fields") as unknown as {
-    name: { label: string; placeholder: string }
-    email: { label: string; placeholder: string }
-    company: { label: string; placeholder: string }
-    type: { label: string; options: Record<string, string> }
-    message: { label: string; placeholder: string }
+  const formFields = {
+    name: { label: "Name", placeholder: "Jane Doe" },
+    email: { label: "Email", placeholder: "jane@company.com" },
+    company: { label: "Company", placeholder: "Acme Inc." },
+    type: {
+      label: "Inquiry type",
+      options: {
+        general: "General inquiry",
+        sales: "Sales / Enterprise",
+        support: "Technical support",
+        partnership: "Partnership",
+        careers: "Careers",
+        press: "Press / Media",
+        other: "Other"
+      }
+    },
+    message: { label: "Message", placeholder: "Tell us what you're working on, what you need help with, or just say hi..." }
   }
 
-  const stats = t.raw("stats") as unknown as Array<{
-    title: string
-    description: string
-  }>
+  const stats = [
+    { title: "Response Time", description: "We typically respond within 24 hours on business days." },
+    { title: "Visit Us", description: "SoMa, San Francisco. Ping us to schedule a visit." },
+    { title: "Prefer Email?", description: "hello@inkorbit.dev — we read every single one." }
+  ]
 
   return (
     <div className="space-y-20 py-12">
       {/* Hero */}
       <section className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-          {t("hero.title")}
+          Let&apos;s start a <span className="text-primary">conversation</span>
         </h1>
         <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-          {t("hero.description")}
+          Have questions? Need a custom solution? Want to say hi? We read every message and typically respond within 24 hours.
         </p>
       </section>
 
@@ -67,7 +79,7 @@ export default function ContactPage() {
           {/* Contact Info */}
           <div className="lg:col-span-1 space-y-8">
             <div className="rounded-2xl border border-border/40 bg-card p-6">
-              <h2 className="text-xl font-bold text-foreground mb-6">{t("info.title")}</h2>
+              <h2 className="text-xl font-bold text-foreground mb-6">Get in touch</h2>
               <div className="space-y-6">
                 {contacts.map((contact) => (
                   <a
@@ -93,7 +105,7 @@ export default function ContactPage() {
 
             {/* Quick Links */}
             <div className="rounded-2xl border border-border/40 bg-card p-6">
-              <h2 className="text-xl font-bold text-foreground mb-4">{t("quickLinks.title")}</h2>
+              <h2 className="text-xl font-bold text-foreground mb-4">Quick links</h2>
               <ul className="space-y-3">
                 {quickLinks.map((link) => (
                   <li key={link.label}>
@@ -113,8 +125,8 @@ export default function ContactPage() {
           {/* Form */}
           <div className="lg:col-span-2">
             <div className="rounded-2xl border border-border/40 bg-card p-6 md:p-8">
-              <h2 className="text-2xl font-bold text-foreground mb-2">{t("form.title")}</h2>
-              <p className="text-muted-foreground mb-8">{t("form.description")}</p>
+              <h2 className="text-2xl font-bold text-foreground mb-2">Send us a message</h2>
+              <p className="text-muted-foreground mb-8">We&apos;ll get back to you as soon as possible.</p>
 
               {status === "success" ? (
                 <div className="rounded-xl bg-green-500/10 border border-green-500/20 p-6 text-center">
@@ -123,8 +135,8 @@ export default function ContactPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="text-lg font-semibold text-green-700 dark:text-green-300">{t("form.success.title")}</h3>
-                  <p className="mt-1 text-green-600 dark:text-green-400">{t("form.success.description")}</p>
+                  <h3 className="text-lg font-semibold text-green-700 dark:text-green-300">Message sent!</h3>
+                  <p className="mt-1 text-green-600 dark:text-green-400">Thanks for reaching out. We&apos;ll get back to you within 24 hours.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6" noValidate>
@@ -215,11 +227,11 @@ export default function ContactPage() {
                     className="w-full sm:w-auto px-8 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 justify-center"
                   >
                     {status === "submitting" && <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />}
-                    {status === "submitting" ? tCommon("sending") : t("form.submit")}
+                    {status === "submitting" ? "Sending..." : "Send Message"}
                   </button>
 
                   <p className="text-xs text-muted-foreground text-center sm:text-left">
-                    {t("form.privacyNote")}
+                    By submitting, you agree to our <a href="/privacy" className="underline hover:text-foreground">Privacy Policy</a> and <a href="/terms" className="underline hover:text-foreground">Terms of Service</a>.
                   </p>
                 </form>
               )}

@@ -1,7 +1,6 @@
 "use client"
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation"
-import { useTranslations } from "next-intl"
 import { Globe, ChevronDown } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
 import { clsx } from "clsx"
@@ -17,7 +16,6 @@ export function LanguageSwitcher() {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const t = useTranslations("language.switcher")
   const [isOpen, setIsOpen] = useState(false)
   const [currentLocale, setCurrentLocale] = useState<Locale>("en")
   const dropdownRef = useRef<HTMLDivElement>(null)
@@ -79,7 +77,7 @@ export function LanguageSwitcher() {
           "flex items-center gap-2 px-3 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors rounded-md hover:bg-muted",
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         )}
-        aria-label={t("label")}
+        aria-label="Language"
         aria-expanded={isOpen}
         aria-haspopup="listbox"
       >
@@ -92,7 +90,7 @@ export function LanguageSwitcher() {
         <ul
           className="absolute right-0 top-full z-50 mt-1.5 min-w-[140px] rounded-md border border-border bg-popover p-1 shadow-lg animate-in fade-in-0 zoom-in-95 duration-150"
           role="listbox"
-          aria-label={t("label")}
+          aria-label="Language"
         >
           {locales.map((locale) => (
             <li key={locale.code}>

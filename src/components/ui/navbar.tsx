@@ -1,21 +1,20 @@
-"use client"
+﻿"use client"
+import { Suspense } from "react"
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useTranslations } from "next-intl"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { LanguageSwitcher } from "@/components/ui/language-switcher"
 
 export function Navbar() {
   const pathname = usePathname()
-  const t = useTranslations("nav")
 
   const navItems = [
-    { href: "/", label: t("home") },
-    { href: "/about", label: t("about") },
-    { href: "/features", label: t("features") },
-    { href: "/pricing", label: t("pricing") },
-    { href: "/contact", label: t("contact") },
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
+    { href: "/features", label: "Features" },
+    { href: "/pricing", label: "Pricing" },
+    { href: "/contact", label: "Contact" },
   ]
 
   return (
@@ -56,17 +55,19 @@ export function Navbar() {
                 href="/contact"
                 className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
-                {t("getStarted")}
+                Get Started
               </Link>
               <Link
                 href="/pricing"
                 className="px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
               >
-                {t("tryFree")}
+                Try Free
               </Link>
             </div>
 
-            <LanguageSwitcher />
+            <Suspense fallback={null}>
+              <LanguageSwitcher />
+            </Suspense>
             <ThemeToggle />
 
             <button className="md:hidden p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors" aria-label="Menu">

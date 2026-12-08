@@ -2,29 +2,91 @@
 
 import { Check, X, HelpCircle } from "lucide-react"
 import { useState } from "react"
-import { useTranslations } from "next-intl"
 
 export default function PricingPage() {
-  const t = useTranslations("pricing")
-  const tHero = useTranslations("hero.pricing")
-  const tCommon = useTranslations("common")
   const [isYearly, setIsYearly] = useState(false)
 
-  const plans = t.raw("plans") as unknown as Array<{
-    name: string
-    description: string
-    price: { monthly: number | null; yearly: number | null }
-    features: Array<{ name: string; included: boolean }>
-    cta: string
-    variant: "default" | "outline"
-    popular: boolean
-  }>
+  const plans = [
+    {
+      name: "Starter",
+      description: "For individuals & small projects",
+      price: { monthly: 0, yearly: 0 },
+      features: [
+        { name: "Up to 5 workflows", included: true },
+        { name: "1,000 executions/month", included: true },
+        { name: "50+ integrations", included: true },
+        { name: "Visual workflow builder", included: true },
+        { name: "Basic analytics", included: true },
+        { name: "Community support", included: true },
+        { name: "Team workspaces", included: false },
+        { name: "Custom connectors", included: false },
+        { name: "SSO & RBAC", included: false },
+        { name: "Priority support", included: false },
+        { name: "SLA guarantee", included: false },
+        { name: "Dedicated success manager", included: false }
+      ],
+      cta: "Start Free",
+      variant: "outline" as const,
+      popular: false
+    },
+    {
+      name: "Pro",
+      description: "For growing teams",
+      price: { monthly: 49, yearly: 39 },
+      features: [
+        { name: "Unlimited workflows", included: true },
+        { name: "100,000 executions/month", included: true },
+        { name: "200+ integrations", included: true },
+        { name: "Visual workflow builder", included: true },
+        { name: "Advanced analytics", included: true },
+        { name: "Email & chat support", included: true },
+        { name: "Team workspaces (up to 10)", included: true },
+        { name: "Custom connectors", included: true },
+        { name: "SSO & RBAC", included: false },
+        { name: "Priority support", included: true },
+        { name: "SLA guarantee", included: false },
+        { name: "Dedicated success manager", included: false }
+      ],
+      cta: "Start Free Trial",
+      variant: "default" as const,
+      popular: true
+    },
+    {
+      name: "Enterprise",
+      description: "For large organizations",
+      price: { monthly: null, yearly: null },
+      features: [
+        { name: "Unlimited workflows", included: true },
+        { name: "Unlimited executions", included: true },
+        { name: "All integrations + custom", included: true },
+        { name: "Visual workflow builder", included: true },
+        { name: "Custom analytics & reporting", included: true },
+        { name: "24/7 phone & Slack support", included: true },
+        { name: "Unlimited team workspaces", included: true },
+        { name: "Custom connectors", included: true },
+        { name: "SSO & RBAC", included: true },
+        { name: "Priority support", included: true },
+        { name: "99.99% SLA guarantee", included: true },
+        { name: "Dedicated success manager", included: true }
+      ],
+      cta: "Contact Sales",
+      variant: "outline" as const,
+      popular: false
+    }
+  ]
 
-  const faqs = t.raw("faqs") as unknown as Array<{ q: string; a: string }>
+  const faqs = [
+    { q: "What counts as an execution?", a: "Each time a workflow runs from start to finish counts as one execution. Retries and individual steps don't add to the count." },
+    { q: "Can I change plans later?", a: "Yes, upgrade or downgrade anytime. Upgrades take effect immediately, downgrades at the end of your billing cycle." },
+    { q: "Is there a free trial for Pro?", a: "Yes, 14-day full-featured trial. No credit card required. Cancel anytime during the trial." },
+    { q: "What payment methods do you accept?", a: "Credit cards (Visa, Mastercard, Amex), wire transfer for annual Enterprise plans, and purchase orders for qualified customers." },
+    { q: "Do you offer discounts for nonprofits/education?", a: "Yes! 50% off Pro for registered nonprofits and educational institutions. Contact sales with documentation." },
+    { q: "What happens if I exceed my execution limit?", a: "Workflows continue running. We'll notify you at 80%, 90%, and 100%. Overage is $0.001/execution on Pro." }
+  ]
 
-  const enterprise = t.raw("enterprise") as unknown as {
-    title: string
-    description: string
+  const enterprise = {
+    title: "Need something custom?",
+    description: "Volume discounts, custom contracts, on-premise deployment, dedicated infrastructure — we've got you covered."
   }
 
   return (
@@ -32,10 +94,10 @@ export default function PricingPage() {
       {/* Hero */}
       <section className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-          {tHero("title")}
+          Simple, transparent <span className="text-primary">pricing</span>
         </h1>
         <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-          {tHero("description")}
+          Start free. Scale as you grow. No hidden fees, no surprise bills.
         </p>
       </section>
 
@@ -65,7 +127,7 @@ export default function PricingPage() {
           </div>
         </div>
         <p className="mt-4 text-center text-sm text-muted-foreground">
-          {tHero("billingToggle")}
+          Yearly billing saves 20% — equivalent to 2 months free
         </p>
       </section>
 
@@ -84,7 +146,7 @@ export default function PricingPage() {
               {plan.popular && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                   <span className="px-3 py-1 text-xs font-semibold text-primary-foreground bg-primary rounded-full">
-                    {tCommon("mostPopular")}
+                    Most Popular
                   </span>
                 </div>
               )}
@@ -101,17 +163,17 @@ export default function PricingPage() {
                       <span className="text-4xl font-bold text-foreground">
                         ${isYearly ? plan.price.yearly : plan.price.monthly}
                       </span>
-                      <span className="text-muted-foreground">{tCommon("perMonth")}</span>
+                      <span className="text-muted-foreground">/month</span>
                     </div>
                     {isYearly && plan.price.monthly !== 0 && plan.price.yearly !== null && (
                       <p className="mt-1 text-sm text-green-600 dark:text-green-400 font-medium">
-                        {tCommon("savePerYear").replace("${amount}", String((plan.price.monthly - plan.price.yearly) * 12))}
+                        Save ${(plan.price.monthly - plan.price.yearly) * 12} per year
                       </p>
                     )}
                   </>
                 ) : (
                   <>
-                    <span className="text-4xl font-bold text-foreground">{tCommon("custom")}</span>
+                    <span className="text-4xl font-bold text-foreground">Custom</span>
                     <p className="mt-1 text-sm text-muted-foreground">Contact for pricing</p>
                   </>
                 )}
@@ -125,7 +187,7 @@ export default function PricingPage() {
                     ) : (
                       <X className="w-5 h-5 text-muted-foreground flex-shrink-0 mt-0.5" aria-hidden="true" />
                     )}
-                    <span className={`text-sm ${feature.included ? "text-foreground" : "text-muted-foreground"}`}>
+                    <span className={`${feature.included ? "text-foreground" : "text-muted-foreground"} text-sm`}>
                       {feature.name}
                     </span>
                   </li>
@@ -168,7 +230,7 @@ export default function PricingPage() {
           <h2 className="text-2xl font-bold text-foreground">{enterprise.title}</h2>
           <p className="mt-4 text-muted-foreground">{enterprise.description}</p>
           <button className="mt-8 px-6 py-3 bg-primary text-primary-foreground rounded-md font-medium hover:bg-primary/90 transition-colors">
-            {tCommon("contactEnterpriseSales")}
+            Contact Enterprise Sales
           </button>
         </div>
       </section>

@@ -1,19 +1,14 @@
-"use client"
+﻿"use client"
 
 import Link from "next/link"
-import { useTranslations } from "next-intl"
 import { ScrollReveal } from "@/components/ui/scroll-reveal"
 
 export default function AboutPage() {
-  const t = useTranslations("about")
-  const tHero = useTranslations("hero.about")
-  const tCommon = useTranslations("common")
-
   const stats = [
-    { value: "12,400+", label: t("stats.teamsOnboarded") },
-    { value: "3.2M+", label: t("stats.workflowsAutomated") },
-    { value: "99.9%", label: t("stats.uptimeSLA") },
-    { value: "40+", label: t("stats.countriesServed") },
+    { value: "12,400+", label: "Teams Onboarded" },
+    { value: "3.2M+", label: "Workflows Automated" },
+    { value: "99.9%", label: "Uptime SLA" },
+    { value: "40+", label: "Countries Served" },
   ]
 
   const team = [
@@ -24,29 +19,39 @@ export default function AboutPage() {
   ]
 
   const values = [
-    { title: t("values.shipFast.title"), desc: t("values.shipFast.desc") },
-    { title: t("values.userObsession.title"), desc: t("values.userObsession.desc") },
-    { title: t("values.radicalTransparency.title"), desc: t("values.radicalTransparency.desc") },
-    { title: t("values.diversityOfThought.title"), desc: t("values.diversityOfThought.desc") },
+    {
+      title: "Ship Fast",
+      desc: "Move from idea to production quickly with tight feedback loops and practical iteration.",
+    },
+    {
+      title: "User Obsession",
+      desc: "Build tools that remove friction and make everyday automation feel effortless.",
+    },
+    {
+      title: "Radical Transparency",
+      desc: "Share context openly across teams so everyone can make informed decisions.",
+    },
+    {
+      title: "Diversity of Thought",
+      desc: "Combine different backgrounds, disciplines, and perspectives to solve hard problems.",
+    },
   ]
 
   return (
     <div className="space-y-20 py-12">
-      {/* Hero Section */}
       <section className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <ScrollReveal delay={0.1}>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            {tHero("title")}
+            About Ink Orbit
           </h1>
         </ScrollReveal>
         <ScrollReveal delay={0.2}>
           <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-            {tHero("description")}
+            We are building intelligent workflow automation and autonomous agents for modern teams.
           </p>
         </ScrollReveal>
       </section>
 
-      {/* Stats */}
       <section className="border-y border-border/40 py-12">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:grid-cols-4 sm:px-6 lg:px-8">
           {stats.map((stat, index) => (
@@ -60,31 +65,33 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission */}
       <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal delay={0.1}>
-          <h2 className="text-3xl font-bold tracking-tight text-center">{t("mission.title")}</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-center">Our Mission</h2>
         </ScrollReveal>
         <ScrollReveal delay={0.2} direction="up" distance={20}>
           <div className="mt-8 space-y-6 text-lg text-muted-foreground">
-            <p>{t("mission.p1")}</p>
-            <p>{t("mission.p2")}</p>
-            <p className="font-medium text-foreground">{t("mission.p3")}</p>
+            <p>
+              Modern software teams spend too much time gluing tools together and repeating manual operational tasks.
+            </p>
+            <p>
+              Ink Orbit combines visual workflows, AI agents, and reliable execution so teams can automate complex processes in minutes.
+            </p>
+            <p className="font-medium text-foreground">
+              Automation should empower people to focus on high-impact creative and engineering work.
+            </p>
           </div>
         </ScrollReveal>
       </section>
 
-      {/* Values */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal delay={0.1}>
-          <h2 className="text-3xl font-bold tracking-tight text-center mb-12">{t("values.title")}</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-center mb-12">Our Values</h2>
         </ScrollReveal>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((value, index) => (
             <ScrollReveal key={value.title} delay={index * 0.1} direction="up" distance={20}>
-              <div
-                className="p-6 rounded-xl border border-border/40 bg-card hover:border-border hover:shadow-lg transition-all"
-              >
+              <div className="p-6 rounded-xl border border-border/40 bg-card hover:border-border hover:shadow-lg transition-all">
                 <h3 className="font-semibold text-foreground">{value.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{value.desc}</p>
               </div>
@@ -93,10 +100,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal delay={0.1}>
-          <h2 className="text-3xl font-bold tracking-tight text-center mb-12">{t("team.title")}</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-center mb-12">Leadership Team</h2>
         </ScrollReveal>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((member, index) => (
@@ -104,7 +110,7 @@ export default function AboutPage() {
               <div className="text-center p-6 rounded-xl border border-border/40 bg-card">
                 <div className="w-24 h-24 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
                   <span className="text-2xl font-bold text-primary">
-                    {member.name.split(" ").map(n => n[0]).join("")}
+                    {member.name.split(" ").map((n) => n[0]).join("")}
                   </span>
                 </div>
                 <h3 className="font-semibold text-foreground">{member.name}</h3>
@@ -116,23 +122,24 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
         <ScrollReveal direction="up" distance={20}>
-          <h2 className="text-3xl font-bold tracking-tight">{t("cta.title")}</h2>
-          <p className="mt-4 text-muted-foreground">{t("cta.description")}</p>
+          <h2 className="text-3xl font-bold tracking-tight">Join Our Team</h2>
+          <p className="mt-4 text-muted-foreground">
+            Help shape the future of generative AI workflow automation.
+          </p>
           <div className="mt-8 flex justify-center gap-4">
             <Link
               href="/careers"
               className="px-6 py-3 bg-primary text-primary-foreground rounded-md font-medium hover:bg-primary/90 transition-colors"
             >
-              {tCommon("viewOpenRoles")}
+              View Open Roles
             </Link>
             <Link
               href="/contact"
               className="px-6 py-3 border border-border rounded-md font-medium text-foreground hover:bg-muted transition-colors"
             >
-              {tCommon("getInTouch")}
+              Get in Touch
             </Link>
           </div>
         </ScrollReveal>
